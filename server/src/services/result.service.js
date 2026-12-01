@@ -11,12 +11,10 @@ const resolveYear = async (academicYearId) => {
   return year;
 };
 
-// ---------- Ek subject no result (teni badhi published exams ma thi) ----------
 const summarizeSubject = (subject, examRows, rules) => {
   const base = { subjectId: subject.id, code: subject.code, name: subject.name, exams: examRows };
   const scored = examRows.filter((e) => e.obtained !== null);
 
-  // Haju koi exam ma marks nathi
   if (scored.length === 0) {
     return {
       ...base,
@@ -49,7 +47,6 @@ const summarizeSubject = (subject, examRows, rules) => {
   };
 };
 
-// ---------- Semester no overall result ----------
 const summarizeSemester = (subjects, rules) => {
   const declared = subjects.filter((s) => s.hasResult);
   const failed = declared.filter((s) => s.result === 'FAIL').length;
@@ -80,8 +77,6 @@ const summarizeSemester = (subjects, rules) => {
   };
 };
 
-// ---------- Main builder: ghana students no result ek sathe ----------
-// Fakt PUBLISHED exams ganay chhe.
 // Return: Map(studentId -> [{ semester, subjects, overall }])
 const buildResults = async (studentIds, academicYearId, rules, { semesterId, subjectId } = {}) => {
   const results = new Map();
@@ -176,7 +171,6 @@ const buildResults = async (studentIds, academicYearId, rules, { semesterId, sub
   return results;
 };
 
-// ---------- Student: potana results (id token mathi, URL ma nahi) ----------
 export const getMyResults = async (user, { academicYearId }) => {
   const student = await prisma.student.findUnique({
     where: { userId: user.id },
@@ -195,7 +189,6 @@ export const getMyResults = async (user, { academicYearId }) => {
   };
 };
 
-// ---------- Subject-wise results (Admin + Teacher) ----------
 export const getSubjectResults = async (user, { subjectId, academicYearId }) => {
   const actor = await getActor(user);
   const year = await resolveYear(academicYearId);
@@ -236,7 +229,6 @@ export const getSubjectResults = async (user, { subjectId, academicYearId }) => 
     result: results.get(student.id)?.[0]?.subjects[0] ?? null,
   }));
 
-  // Exam columns (darek student ni exams ni list same hoy chhe)
   const exams =
     rows[0]?.result?.exams.map((e) => ({
       examId: e.examId,
@@ -267,7 +259,6 @@ export const getSubjectResults = async (user, { subjectId, academicYearId }) => 
   };
 };
 
-// ---------- Semester results (Admin) ----------
 export const getSemesterResults = async (user, { semesterId, departmentId, academicYearId }) => {
   const year = await resolveYear(academicYearId);
 
@@ -278,7 +269,6 @@ export const getSemesterResults = async (user, { semesterId, departmentId, acade
   if (!semester) throw new ApiError(404, 'Semester not found');
   if (!department) throw new ApiError(404, 'Department not found');
 
-  // Te year ma aa semester na subjects ma enrolled students
   const enrolled = await prisma.studentSubject.findMany({
     where: { academicYearId: year.id, subject: { semesterId, departmentId } },
     select: { studentId: true },
@@ -300,7 +290,6 @@ export const getSemesterResults = async (user, { semesterId, departmentId, acade
     return { student, subjects: group?.subjects ?? [], overall: group?.overall ?? null };
   });
 
-  // Table columns: subjects ni unique list
   const subjectMap = new Map();
   for (const row of rows) {
     for (const s of row.subjects) subjectMap.set(s.subjectId, { id: s.subjectId, code: s.code, name: s.name });
@@ -327,7 +316,7 @@ export const getSemesterResults = async (user, { semesterId, departmentId, acade
     },
   };
 };
-// ---------- Kono pan student (id thi) no result: report service mate ----------
+
 export const getResultsForStudent = async (studentId, academicYearId) => {
   const year = await resolveYear(academicYearId);
   const rules = await getGradeRules();

@@ -12,7 +12,6 @@ import { todayInput } from '../../utils/format';
 
 function AttendanceSheet({ sheet, onSaved }) {
   const toast = useToast();
-  // Navu lecture hoy to badha "Present" thi start (teacher fakt absent mark kare)
   const [marks, setMarks] = useState(() =>
     Object.fromEntries(sheet.students.map((s) => [s.id, s.status || 'PRESENT']))
   );

@@ -5,7 +5,6 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
 const COLORS = ['#1a56db', '#0e9f6e', '#f59e0b', '#8b5cf6'];
 
-// datasets: [{ label, data: [..], color? }]. null value = bar nahi dekhay
 export default function BarChart({ labels, datasets, height = 280, max, unit = '' }) {
   const data = {
     labels,

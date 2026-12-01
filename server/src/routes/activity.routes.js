@@ -6,7 +6,6 @@ import { listActivityRules } from '../validators/activity.validator.js';
 
 const router = Router();
 
-// Activity logs fakt ADMIN jue
 router.use(authenticate, authorize('ADMIN'));
 
 router.get('/', listActivityRules, validate, controller.list);

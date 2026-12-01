@@ -6,7 +6,6 @@ export const getAllAcademicYears = async () =>
 
 export const createAcademicYear = async ({ name, startDate, endDate, isCurrent }) =>
   prisma.$transaction(async (tx) => {
-    // Ek j time ma fakt ek "current" year
     if (isCurrent) {
       await tx.academicYear.updateMany({ where: { isCurrent: true }, data: { isCurrent: false } });
     }

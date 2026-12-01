@@ -48,7 +48,6 @@ export const setUserStatus = async (id, isActive, actingUserId) => {
     throw new ApiError(400, 'You cannot deactivate your own account');
   }
 
-  // Deactivate karvu hoy to teni badhi login sessions pan cancel karo
   const operations = [
     prisma.user.update({
       where: { id },

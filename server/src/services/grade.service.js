@@ -8,13 +8,11 @@ const toRule = (r) => ({
   gradePoint: Number(r.gradePoint),
 });
 
-// Sauthi vadhare minPercent pehla (sorted), jethi gradeFor() saral rahe
 export const getGradeRules = async () => {
   const rules = await prisma.gradeRule.findMany({ orderBy: { minPercent: 'desc' } });
   return rules.map(toRule);
 };
 
-// Percentage ne kayo grade malse? Pehlo rule jeni minPercent <= percentage
 export const gradeFor = (percentage, rules) => {
   if (percentage === null || percentage === undefined) return null;
   return rules.find((r) => percentage >= r.minPercent) || null;
@@ -27,7 +25,6 @@ export const updateGradeRule = async (id, data) => {
   const existing = await prisma.gradeRule.findUnique({ where: { id } });
   if (!existing) throw new ApiError(404, 'Grade rule not found');
 
-  // 0% no rule hamesha hovo joie, nahi to koi percentage ne grade na male
   if (Number(existing.minPercent) === 0 && data.minPercent !== undefined && data.minPercent !== 0) {
     throw new ApiError(400, 'The lowest grade must always start from 0%');
   }

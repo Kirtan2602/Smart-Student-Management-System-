@@ -23,7 +23,7 @@ function Info({ label, value }) {
 function ProfileDetails({ profile, onSaved }) {
   const toast = useToast();
   const { refreshUser } = useAuth();
-  const details = profile.student || profile.teacher; // admin ma null
+  const details = profile.student || profile.teacher;
   const isStudent = Boolean(profile.student);
 
   const [form, setForm] = useState({
@@ -50,7 +50,7 @@ function ProfileDetails({ profile, onSaved }) {
       if (isStudent) payload.address = form.address.trim() || null;
 
       await updateProfile(payload);
-      await refreshUser(); // navbar ma navu naam
+      await refreshUser();
       toast.success('Profile updated successfully');
       onSaved();
     } catch (err) {

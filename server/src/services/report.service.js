@@ -69,7 +69,6 @@ export const getOverview = async () => {
     }),
   ]);
 
-  // ----- Attendance: overall ane low attendance students -----
   const perStudent = new Map();
   for (const g of attendanceGroups) {
     const t = perStudent.get(g.studentId) || { present: 0, total: 0 };
@@ -166,9 +165,8 @@ export const getOverview = async () => {
   };
 };
 
-// =============== SUBJECT REPORT (attendance + marks ek sathe) ===============
+// =============== SUBJECT REPORT ===============
 export const getSubjectCombined = async (user, subjectId, { from, to }) => {
-  // Banne functions ma teacher no subject-level permission check pehla thi chhe
   const [attendance, results] = await Promise.all([
     getSubjectReport(user, { subjectId, from, to }),
     getSubjectResults(user, { subjectId }),
@@ -288,7 +286,6 @@ export const getStudentReport = async (studentId, academicYearId) => {
     exams,
     insights: {
       bestSubject: pick(ranked[0]),
-      // Fakt jyare ek thi vadhare subject no result hoy tyare weakest arthpurn chhe
       weakestSubject: ranked.length > 1 ? pick(ranked[ranked.length - 1]) : null,
       lowAttendanceSubjects: subjects.filter((s) => s.attendanceLow).map((s) => s.code),
       failedSubjects: declared.filter((s) => s.result === 'FAIL').map((s) => s.code),
@@ -296,7 +293,7 @@ export const getStudentReport = async (studentId, academicYearId) => {
   };
 };
 
-// =============== STUDENTS LIST (export mate) ===============
+// =============== STUDENTS LIST ===============
 export const getStudentsForExport = async ({ departmentId, semesterId, isActive }) => {
   const where = {};
   if (departmentId) where.departmentId = departmentId;

@@ -16,10 +16,8 @@ router.use(authenticate);
 
 const staff = authorize('ADMIN', 'TEACHER');
 
-// Student: fakt potani attendance
 router.get('/my', authorize('STUDENT'), historyRules, validate, controller.myAttendance);
 
-// Admin + Teacher (teacher no subject-level check service ma chhe)
 router.get('/subjects', staff, controller.subjects);
 router.get('/sheet', staff, sheetRules, validate, controller.sheet);
 router.post('/', staff, saveRules, validate, controller.save);

@@ -25,7 +25,6 @@ const getExam = async (id) => {
   return exam;
 };
 
-// Published exam ma fakt admin badlav kari shake
 const assertCanChange = (actor, exam) => {
   if (!actor.isAdmin && exam.isPublished) {
     throw new ApiError(403, 'Results are published. Only the admin can change this exam or its marks.');
@@ -60,7 +59,6 @@ export const listExams = async (
     prisma.exam.count({ where }),
   ]);
 
-  // Darek exam mate ketla students enrolled chhe
   const withEnrolled = await Promise.all(
     items.map(async (exam) => ({
       ...exam,
@@ -96,7 +94,6 @@ export const createExam = async (user, data) => {
   if (!subject || !subject.isActive) throw new ApiError(404, 'Subject not found');
   await assertTeachesSubject(actor, subject.id, year.id);
 
-  // Passing marks na aapya hoy to default percentage thi
   const passingMarks =
     data.passingMarks ?? Math.ceil((data.maxMarks * defaultPassPercent()) / 100);
   if (passingMarks > data.maxMarks) {
@@ -130,7 +127,6 @@ export const updateExam = async (user, id, data) => {
     throw new ApiError(400, 'Passing marks cannot exceed maximum marks');
   }
 
-  // Maximum marks ghatadvu hoy to koi student na marks navi limit thi vadhare na hova joie
   if (data.maxMarks !== undefined && data.maxMarks < exam.maxMarks) {
     const top = await prisma.marks.aggregate({
       where: { examId: id },
@@ -265,7 +261,6 @@ export const saveMarks = async (user, id, marks) => {
     throw new ApiError(400, 'A student is listed more than once');
   }
 
-  // Badha students aa subject ma enrolled hova joie
   const enrolled = await prisma.studentSubject.findMany({
     where: {
       subjectId: exam.subjectId,
@@ -279,7 +274,6 @@ export const saveMarks = async (user, id, marks) => {
     throw new ApiError(400, 'One or more students are not enrolled in this subject');
   }
 
-  // Marks 0 thi max marks vache hova joie
   const enrollmentNo = new Map(enrolled.map((e) => [e.student.id, e.student.enrollmentNo]));
   for (const m of marks) {
     if (m.obtainedMarks < 0 || m.obtainedMarks > exam.maxMarks) {

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import useToast from '../hooks/useToast';
 import { getErrorMessage } from '../utils/errors';
 
-// onDownload(format) -> Promise. Busy state ane error toast aa component sambhale chhe
 export default function ExportButtons({ onDownload, disabled = false }) {
   const toast = useToast();
   const [busy, setBusy] = useState('');

@@ -3,8 +3,6 @@ import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-// Default grades. Pachhi admin panel mathi badli shakay.
-// "update: {}" etle admin e badlela grades fari seed karta overwrite nahi thay
 const rules = [
   { grade: 'A+', minPercent: 90, gradePoint: 10 },
   { grade: 'A', minPercent: 80, gradePoint: 9 },

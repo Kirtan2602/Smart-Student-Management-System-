@@ -3,7 +3,6 @@ import * as authService from '../services/auth.service.js';
 
 const COOKIE_NAME = 'refreshToken';
 
-// httpOnly: JavaScript (ane hackers ni script) aa cookie vanchi na shake
 const baseCookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',

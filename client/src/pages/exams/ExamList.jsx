@@ -47,7 +47,6 @@ function ExamFormModal({ exam, subjects, onClose, onSaved }) {
       name: form.name.trim(),
       type: form.type,
       maxMarks: Number(form.maxMarks),
-      // Khali hoy to backend default percentage thi calculate kare
       passingMarks: form.passingMarks === '' ? null : Number(form.passingMarks),
       examDate: form.examDate || null,
     };
@@ -136,7 +135,7 @@ function ExamFormModal({ exam, subjects, onClose, onSaved }) {
             value={form.passingMarks}
             onChange={setField('passingMarks')}
           />
-          <div className="form-text">Khali rakho to default pass percentage vapray.</div>
+          <div className="form-text">Leave empty to use the default pass percentage.</div>
         </div>
         <div className="col-md-4">
           <label className="form-label">Exam Date</label>

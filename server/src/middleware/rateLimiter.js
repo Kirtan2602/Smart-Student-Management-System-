@@ -1,6 +1,5 @@
 import rateLimit from 'express-rate-limit';
 
-// Ek IP thi 15 minute ma maximum 20 login try
 export const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 20,

@@ -1,5 +1,3 @@
-// Axios error mathi user ne dekhadva layak message kadhe.
-// Validation errors hoy to badhi field messages sathe batave.
 export const getErrorMessage = (error) => {
   const data = error.response?.data;
 

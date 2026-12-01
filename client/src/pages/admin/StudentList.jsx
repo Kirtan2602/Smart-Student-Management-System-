@@ -42,7 +42,6 @@ export default function StudentList() {
   );
   const { data, loading, error, reload } = useFetch(fetcher);
 
-  // Filter badlay tyare pehla page par jao
   const onFilter = (setter) => (e) => {
     setter(e.target.value);
     setPage(1);

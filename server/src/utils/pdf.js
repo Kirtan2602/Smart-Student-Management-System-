@@ -12,7 +12,7 @@ export const startPdf = (res, filename, { landscape = false } = {}) => {
     size: 'A4',
     layout: landscape ? 'landscape' : 'portrait',
     margin: 40,
-    bufferPages: true, // chhelle page numbers lakhva mate
+    bufferPages: true,
   });
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `attachment; filename="${safeName(filename)}"`);
@@ -65,7 +65,6 @@ export const pdfTable = (doc, columns, rows) => {
   let y = doc.y;
 
   const drawRow = (cells, header = false, zebra = false) => {
-    // Page puro thay to navu page + table header fari
     if (y + rowHeight > doc.page.height - doc.page.margins.bottom) {
       doc.addPage();
       y = doc.page.margins.top;
@@ -112,7 +111,6 @@ export const pdfTable = (doc, columns, rows) => {
   doc.font('Helvetica').fontSize(9).fillColor('#000000');
 };
 
-// Darek page par footer (page number) lakhi ne PDF puru kare
 export const finishPdf = (doc) => {
   const range = doc.bufferedPageRange();
   const stamp = new Date().toLocaleString('en-IN');
@@ -120,7 +118,7 @@ export const finishPdf = (doc) => {
   for (let i = range.start; i < range.start + range.count; i += 1) {
     doc.switchToPage(i);
     const originalBottom = doc.page.margins.bottom;
-    doc.page.margins.bottom = 0; // nahi to footer navo blank page banavse
+    doc.page.margins.bottom = 0;
     doc
       .font('Helvetica')
       .fontSize(8)

@@ -12,7 +12,6 @@ import {
 
 const router = Router();
 
-// Student management fakt ADMIN mate
 router.use(authenticate, authorize('ADMIN'));
 
 router.get('/', listStudentRules, validate, controller.listStudents);

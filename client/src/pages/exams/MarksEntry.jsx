@@ -19,7 +19,6 @@ function MarksSheet({ sheet, rules, onSaved }) {
   const toast = useToast();
   const { exam, rows, stats, lockedReason } = sheet;
 
-  // Input values string tarike (khali = haju enter nathi karyu)
   const [values, setValues] = useState(() =>
     Object.fromEntries(rows.map((r) => [r.student.id, r.obtainedMarks === null ? '' : String(r.obtainedMarks)]))
   );

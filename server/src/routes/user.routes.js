@@ -12,7 +12,6 @@ import {
 
 const router = Router();
 
-// Aa file na badha routes fakt ADMIN mate
 router.use(authenticate, authorize('ADMIN'));
 
 router.get('/', listUserRules, validate, controller.listUsers);

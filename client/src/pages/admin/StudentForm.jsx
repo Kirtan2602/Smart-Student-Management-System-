@@ -10,7 +10,6 @@ import ErrorMessage from '../../components/ErrorMessage';
 import { getErrorMessage } from '../../utils/errors';
 import { toDateInput } from '../../utils/format';
 
-// Bahar no component: data load kare. Andar no component: form.
 export default function StudentForm() {
   const { id } = useParams();
   const lookups = useLookups();
@@ -87,7 +86,6 @@ function StudentFormInner({ student, lookups }) {
     }
   };
 
-  // Inactive department fakt tyare j dekhao jyare student ni pase te hoy
   const departmentOptions = lookups.departments.filter(
     (d) => d.isActive || String(d.id) === form.departmentId
   );

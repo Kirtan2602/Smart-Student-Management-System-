@@ -186,7 +186,6 @@ export const exportSemester = asyncHandler(async (req, res) => {
   });
 });
 
-// Student report: admin (id thi) ane student (potani) banne mate same builder
 const sendStudentReport = (res, format, r) => {
   const { student } = r;
   const name = fullName(student);

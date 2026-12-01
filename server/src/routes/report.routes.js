@@ -26,11 +26,9 @@ router.get('/semester/export', admin, semesterExportRules, validate, controller.
 router.get('/student/:id', admin, idParam, validate, controller.studentReport);
 router.get('/student/:id/export', admin, idParam, exportRules, validate, controller.exportStudent);
 
-// Admin + Teacher (teacher no subject-level check service ma chhe)
 router.get('/subject/:id', staff, idParam, subjectReportRules, validate, controller.subjectReport);
 router.get('/subject/:id/export', staff, idParam, subjectExportRules, validate, controller.exportSubject);
 
-// Student: fakt potano report (id token mathi)
 router.get('/my', student, controller.myReport);
 router.get('/my/export', student, exportRules, validate, controller.exportMy);
 

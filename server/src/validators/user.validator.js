@@ -19,7 +19,6 @@ export const createUserRules = [
     .withMessage(
       'Password must be at least 8 characters with uppercase, lowercase and a number'
     ),
-  // Teacher/Student account profile sathe Phase 6 ma banse. Atyare fakt ADMIN.
   body('role')
     .isIn(['ADMIN'])
     .withMessage('Only ADMIN accounts can be created here. Teacher/Student accounts are created with their profile in Phase 6'),

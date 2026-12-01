@@ -38,7 +38,7 @@ export const updateSubject = async (id, payload) =>
   (await api.put(`/subjects/${id}`, payload)).data.data;
 export const deleteSubject = async (id) => (await api.delete(`/subjects/${id}`)).data;
 
-// ---------- Dropdowns mate ek sathe ----------
+// ---------- Dropdowns ----------
 export const fetchLookups = async () => {
   const [departments, semesters, academicYears] = await Promise.all([
     fetchDepartments(),

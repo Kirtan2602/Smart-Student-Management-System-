@@ -13,7 +13,6 @@ import {
 
 const router = Router();
 
-// Admin + Teacher (teacher no subject-level check service ma chhe). Student ne access nathi.
 router.use(authenticate, authorize('ADMIN', 'TEACHER'));
 
 router.get('/', listExamRules, validate, controller.list);

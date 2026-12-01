@@ -21,7 +21,6 @@ export default function Login() {
     setSubmitting(true);
     try {
       await login(email.trim(), password);
-      // login thay pachhi upar no Navigate dashboard par lai jase
     } catch (err) {
       setError(getErrorMessage(err));
       setSubmitting(false);

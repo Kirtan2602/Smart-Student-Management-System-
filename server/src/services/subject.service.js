@@ -26,7 +26,6 @@ export const getAllSubjects = async ({
 
   const skip = (page - 1) * limit;
 
-  // Data ane total count ek sathe
   const [items, total] = await prisma.$transaction([
     prisma.subject.findMany({
       where,

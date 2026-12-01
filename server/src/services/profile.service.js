@@ -1,7 +1,6 @@
 import prisma from '../config/db.js';
 import ApiError from '../utils/ApiError.js';
 
-// passwordHash kyarey aama nathi
 export const getMyProfile = async (userId) => {
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -43,7 +42,6 @@ export const getMyProfile = async (userId) => {
   return user;
 };
 
-// Email, enrollment no, department vagere fakt admin badli shake (Student/Teacher management ma)
 export const updateMyProfile = async (user, { firstName, lastName, phone, address }) => {
   if (user.role === 'ADMIN') {
     throw new ApiError(400, 'The admin account has no profile details to edit');

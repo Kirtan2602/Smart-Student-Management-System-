@@ -21,7 +21,6 @@ export default function MyAttendance() {
   );
   const { data, loading, error, reload } = useFetch(fetcher);
 
-  // Pehli vaar j full-page loader; filter badlo tyare page jaay nahi
   if (loading && !data) return <Loader />;
   if (error && !data) return <ErrorMessage message={error} onRetry={reload} />;
 

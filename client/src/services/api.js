@@ -2,7 +2,6 @@ import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
-// Access token fakt memory (aa variable) ma. localStorage ma nahi.
 let accessToken = null;
 let onAuthFailure = null;
 
@@ -16,10 +15,9 @@ export const setAuthFailureHandler = (handler) => {
 
 const api = axios.create({
   baseURL: API_URL,
-  withCredentials: true, // refresh-token cookie moklva mate
+  withCredentials: true,
 });
 
-// Darek request ma token jodo
 api.interceptors.request.use((config) => {
   if (accessToken) {
     config.headers.Authorization = `Bearer ${accessToken}`;
@@ -27,7 +25,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Ek j vaar refresh call thay (React StrictMode ma be vaar na thay etle)
 let refreshPromise = null;
 
 export const refreshSession = () => {
@@ -45,7 +42,6 @@ export const refreshSession = () => {
   return refreshPromise;
 };
 
-// 401 aave to ek vaar refresh karine request fari moklo
 api.interceptors.response.use(
   (response) => response,
   async (error) => {

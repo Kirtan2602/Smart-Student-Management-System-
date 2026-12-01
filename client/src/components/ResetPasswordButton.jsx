@@ -4,7 +4,6 @@ import { resetUserPassword } from '../services/profileService';
 import FormModal from './FormModal';
 import { getErrorMessage } from '../utils/errors';
 
-// Admin: student/teacher no password reset
 export default function ResetPasswordButton({ userId, name }) {
   const toast = useToast();
   const [show, setShow] = useState(false);

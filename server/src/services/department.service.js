@@ -37,7 +37,6 @@ export const createDepartment = async ({ name, code }) => {
 };
 
 export const updateDepartment = async (id, data) => {
-  // Fakt je fields aavya hoy te j update karo
   const { name, code, isActive } = data;
   return prisma.department.update({
     where: { id },

@@ -10,8 +10,6 @@ const readTheme = () => {
   }
 };
 
-// Bootstrap 5.3: <html data-bs-theme="dark">. Fakt theme (light/dark) save thay chhe,
-// koi token ke secret nahi, etle localStorage ma chale.
 export default function useTheme() {
   const [theme, setTheme] = useState(readTheme);
 
@@ -20,7 +18,7 @@ export default function useTheme() {
     try {
       localStorage.setItem(KEY, theme);
     } catch {
-      // storage block hoy to pan theme chale
+      // ignore
     }
   }, [theme]);
 

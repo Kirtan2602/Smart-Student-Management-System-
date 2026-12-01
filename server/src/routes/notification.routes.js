@@ -7,12 +7,11 @@ import { listNotificationRules } from '../validators/notification.validator.js';
 
 const router = Router();
 
-// Badha logged-in users, pan darek ne fakt potani notifications
 router.use(authenticate);
 
 router.get('/', listNotificationRules, validate, controller.list);
 router.get('/unread-count', controller.unreadCount);
-router.patch('/read-all', controller.readAll); // '/:id/read' ni pehla hovu joie
+router.patch('/read-all', controller.readAll);
 router.patch('/:id/read', idParam, validate, controller.read);
 router.delete('/:id', idParam, validate, controller.remove);
 

@@ -1,4 +1,3 @@
-// Confirmation dialog (Bootstrap ni CSS, React thi control)
 export default function ConfirmModal({
   show,
   title,

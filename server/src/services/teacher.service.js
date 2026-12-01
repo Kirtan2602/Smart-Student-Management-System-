@@ -135,7 +135,6 @@ export const setTeacherStatus = async (id, isActive) => {
   return teacher;
 };
 
-// Teacher na subjects ni puri list (te academic year mate) replace kare chhe
 export const assignSubjects = async (teacherId, subjectIds, academicYearId) => {
   const teacher = await prisma.teacher.findUnique({ where: { id: teacherId } });
   if (!teacher) throw new ApiError(404, 'Teacher not found');

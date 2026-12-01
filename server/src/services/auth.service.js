@@ -180,7 +180,6 @@ export const changePassword = async ({
   const passwordHash = await bcrypt.hash(newPassword, 10);
   const keepHash = currentRawToken ? hashToken(currentRawToken) : null;
 
-  // Password badlo + bija badha devices ni sessions cancel (aa device ni session rahe)
   await prisma.$transaction([
     prisma.user.update({ where: { id: userId }, data: { passwordHash } }),
     prisma.refreshToken.updateMany({

@@ -9,10 +9,9 @@ async function main() {
   const seedPassword = process.env.SEED_PASSWORD;
 
   if (!adminEmail || !seedPassword) {
-    throw new Error('SEED_ADMIN_EMAIL ane SEED_PASSWORD .env ma set karo');
+    throw new Error('Set SEED_ADMIN_EMAIL and SEED_PASSWORD in .env');
   }
 
-  // Password ne hash karo (plain password kyarey store nahi thase)
   const passwordHash = await bcrypt.hash(seedPassword, 10);
 
   // ---------- 1. Departments ----------
@@ -130,7 +129,6 @@ async function main() {
     where: { userId: studentUser.id },
   });
 
-  // ---------- 8. Teacher ne subjects assign + Student ne enroll ----------
   for (const subject of subjects) {
     await prisma.teacherSubject.upsert({
       where: {
@@ -169,7 +167,7 @@ async function main() {
   console.log(`Admin login   : ${adminEmail}`);
   console.log('Teacher login : teacher@example.com');
   console.log('Student login : student@example.com');
-  console.log('Password (badha mate): .env ma SEED_PASSWORD ma chhe');
+  console.log('Password (for all seeded users): see SEED_PASSWORD in .env');
 }
 
 main()

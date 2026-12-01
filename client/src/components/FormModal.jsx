@@ -1,4 +1,3 @@
-// Reusable popup form (add/edit mate)
 export default function FormModal({
   title,
   onClose,

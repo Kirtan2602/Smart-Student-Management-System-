@@ -24,11 +24,10 @@ export default function NotificationBell() {
     try {
       setUnread(await fetchUnreadCount());
     } catch {
-      // bell ma error batavvani jarur nathi
+      // ignore
     }
   }, []);
 
-  // Darek 60 second e count refresh + notifications page ma kai badlay tyare
   useEffect(() => {
     loadCount();
     const timer = setInterval(loadCount, 60000);

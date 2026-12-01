@@ -9,7 +9,6 @@ export default function ProtectedRoute({ allowedRoles }) {
   if (loading) return <Loader fullPage text="Checking session..." />;
   if (!user) return <Navigate to="/login" replace />;
 
-  // Khoti role no page: potana dashboard par moklo
   if (!allowedRoles.includes(user.role)) {
     return <Navigate to={ROLE_HOME[user.role]} replace />;
   }

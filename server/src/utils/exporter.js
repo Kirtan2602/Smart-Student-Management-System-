@@ -1,7 +1,6 @@
 import { sendCsv } from './csv.js';
 import { startPdf, pdfHeader, pdfTable, finishPdf } from './pdf.js';
 
-// Ek j table ne CSV ke PDF ma moklo
 export const sendTable = (
   res,
   { format, filename, title, lines = [], columns, rows, landscape = false }

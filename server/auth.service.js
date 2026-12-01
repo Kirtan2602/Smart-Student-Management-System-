@@ -11,11 +11,8 @@ import { logActivity } from '../utils/activityLogger.js';
 const REFRESH_DAYS = Number(process.env.REFRESH_TOKEN_DAYS) || 7;
 export const REFRESH_MAX_AGE_MS = REFRESH_DAYS * 24 * 60 * 60 * 1000;
 
-// User na hoy tyare pan password compare thase, jethi response time thi
-// koi email exist kare chhe ke nahi te jani na shake
 const DUMMY_HASH = bcrypt.hashSync('dummy-password-for-timing', 10);
 
-// passwordHash kyarey aama nathi
 const profileSelect = {
   id: true,
   email: true,
@@ -30,7 +27,6 @@ const profileSelect = {
   },
 };
 
-// Navo refresh token banavo ane hash database ma save karo
 const createRefreshToken = async (userId) => {
   const refreshToken = generateRefreshToken();
   await prisma.refreshToken.create({
@@ -57,7 +53,6 @@ export const login = async ({ email, password, ipAddress }) => {
     user ? user.passwordHash : DUMMY_HASH
   );
 
-  // Email galat hoy ke password galat: same message
   if (!user || !passwordOk) {
     throw new ApiError(401, 'Invalid email or password');
   }
@@ -85,7 +80,6 @@ export const refresh = async (rawToken) => {
 
   const tokenHash = hashToken(rawToken);
 
-  // Token ne "use thayelo" mark karo (ek j vaar vapray: rotation)
   const claimed = await prisma.refreshToken.updateMany({
     where: { tokenHash, revokedAt: null, expiresAt: { gt: new Date() } },
     data: { revokedAt: new Date() },

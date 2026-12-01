@@ -27,7 +27,6 @@ export default function SubjectReport() {
   );
   const { data, loading, error, reload } = useFetch(fetcher);
 
-  // Charts mate data (client par calculate)
   const attendanceBands = BANDS.map(() => 0);
   const gradeCounts = new Map();
   if (data) {

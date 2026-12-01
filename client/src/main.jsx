@@ -9,7 +9,6 @@ import App from './App.jsx';
 import AuthProvider from './context/AuthProvider.jsx';
 import ToastProvider from './context/ToastProvider.jsx';
 
-// Page load thatani sathe saved theme lagavo (login page par pan, flash vagar)
 try {
   document.documentElement.setAttribute(
     'data-bs-theme',
@@ -19,7 +18,6 @@ try {
   // ignore
 }
 
-// Chart na akshar light ane dark banne ma vanchay tevo neutral rang
 ChartJS.defaults.color = '#8b97ab';
 ChartJS.defaults.borderColor = 'rgba(148, 163, 184, 0.25)';
 

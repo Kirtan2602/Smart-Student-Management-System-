@@ -15,7 +15,7 @@ export default function Navbar({ onMenuClick }) {
 
   const handleLogout = async () => {
     setBusy(true);
-    await logout(); // user null thase, ProtectedRoute /login par moklse
+    await logout();
   };
 
   return (

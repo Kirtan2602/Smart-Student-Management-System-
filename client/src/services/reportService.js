@@ -11,19 +11,16 @@ export const fetchStudentReport = async (studentId) =>
 
 export const fetchMyReport = async () => (await api.get('/reports/my')).data.data;
 
-// Access token memory ma hoy chhe, etle simple <a href> link kam na kare.
-// Axios thi file (blob) lavi ne browser ma download karaviye chhe.
 export const downloadFile = async (url, params, filename) => {
   let res;
   try {
     res = await api.get(url, { params: cleanParams(params), responseType: 'blob' });
   } catch (err) {
-    // Error blob ma aave chhe, tene JSON ma vanchi ne message batavo
     if (err.response?.data instanceof Blob) {
       try {
         err.response.data = JSON.parse(await err.response.data.text());
       } catch {
-        // parse na thay to generic message
+        // ignore
       }
     }
     throw err;

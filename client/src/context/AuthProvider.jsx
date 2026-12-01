@@ -41,19 +41,18 @@ export default function AuthProvider({ children }) {
     try {
       await api.post('/auth/logout');
     } catch {
-      // Server error hoy to pan local logout to karvu j
+      // ignore
     }
     setAccessToken(null);
     setUser(null);
   };
 
-  // Profile update pachhi navu naam navbar ma dekhadva
   const refreshUser = async () => {
     try {
       const res = await api.get('/auth/me');
       setUser(res.data.data);
     } catch {
-      // na thay to juno data rahe
+      // ignore
     }
   };
 

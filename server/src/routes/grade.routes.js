@@ -9,7 +9,6 @@ const router = Router();
 
 router.use(authenticate);
 
-// Badha logged-in users jovi shake, fakt ADMIN badli shake
 router.get('/', controller.list);
 router.post('/', authorize('ADMIN'), createGradeRules, validate, controller.create);
 router.put('/:id', authorize('ADMIN'), idParam, updateGradeRules, validate, controller.update);

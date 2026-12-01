@@ -4,6 +4,5 @@ export const NOTIFICATION_STYLE = {
   GENERAL: { icon: 'bi-info-circle-fill', color: 'text-primary' },
 };
 
-// Notifications page ma kai badlay to bell ne khabar pade etle
 export const NOTIFICATIONS_CHANGED = 'ssms:notifications-changed';
 export const notifyChanged = () => window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED));

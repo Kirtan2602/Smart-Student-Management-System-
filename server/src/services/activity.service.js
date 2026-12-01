@@ -26,7 +26,6 @@ export const listActivityLogs = async ({ page = 1, limit = 15, action, search, f
       take: limit,
     }),
     prisma.activityLog.count({ where }),
-    // Filter dropdown mate badha unique actions
     prisma.activityLog.findMany({
       distinct: ['action'],
       select: { action: true },

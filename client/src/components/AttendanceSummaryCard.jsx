@@ -5,7 +5,6 @@ import Loader from './Loader';
 import ErrorMessage from './ErrorMessage';
 import PercentBadge from './PercentBadge';
 
-// Bahar define karyu chhe, jethi darek render par navo function na bane
 const fetcher = () => fetchMyAttendance({ limit: 1 });
 
 export default function AttendanceSummaryCard() {

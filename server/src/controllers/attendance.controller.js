@@ -31,7 +31,6 @@ export const save = asyncHandler(async (req, res) => {
     ipAddress: req.ip,
   });
 
-  // Low attendance notification. Error aave to attendance save to thai j gayu chhe
   try {
     await notifyLowAttendance({
       subjectId: req.body.subjectId,

@@ -3,7 +3,6 @@ import useAuth from '../hooks/useAuth';
 import Loader from "./Loader";
 import { ROLE_HOME } from '../utils/roles';
 
-// "/" par aavo to login ke dashboard par moklo
 export default function HomeRedirect() {
   const { user, loading } = useAuth();
 

@@ -7,7 +7,6 @@ export const getCurrentYear = async () => {
   return year;
 };
 
-// Kon chhe? ADMIN ke TEACHER (teacher profile sathe)
 export const getActor = async (user) => {
   if (user.role === 'ADMIN') return { isAdmin: true, teacher: null };
   const teacher = await prisma.teacher.findUnique({ where: { userId: user.id } });
@@ -17,7 +16,6 @@ export const getActor = async (user) => {
   return { isAdmin: false, teacher };
 };
 
-// Teacher fakt potana assigned subject ma j kaam kari shake
 export const assertTeachesSubject = async (actor, subjectId, academicYearId) => {
   if (actor.isAdmin) return;
   const assigned = await prisma.teacherSubject.findUnique({

@@ -17,7 +17,6 @@ export default function MyResults() {
   const fetcher = useCallback(() => fetchMyResults({ academicYearId }), [academicYearId]);
   const { data, loading, error, reload } = useFetch(fetcher);
 
-  // Pehli vaar full-page loader; year badlo tyare page jaay nahi
   if (loading && !data) return <Loader />;
   if (error && !data) return <ErrorMessage message={error} onRetry={reload} />;
   if (!data) return <Loader />;

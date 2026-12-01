@@ -4,7 +4,6 @@ import ApiError from '../utils/ApiError.js';
 const minPercent = () => Number(process.env.ATTENDANCE_MIN_PERCENT) || 75;
 const editDays = () => Number(process.env.ATTENDANCE_EDIT_DAYS) || 7;
 
-// "2026-11-07" -> Date (UTC midnight). Database ma @db.Date column chhe
 const toDay = (s) => new Date(`${s}T00:00:00.000Z`);
 const todayString = () => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
 const daysBetween = (from, to) => Math.round((toDay(to) - toDay(from)) / 86400000);
@@ -23,7 +22,6 @@ const getCurrentYear = async () => {
   return year;
 };
 
-// Kon chhe? ADMIN ke TEACHER (teacher no profile sathe)
 const getActor = async (user) => {
   if (user.role === 'ADMIN') return { isAdmin: true, teacher: null };
   const teacher = await prisma.teacher.findUnique({ where: { userId: user.id } });
@@ -33,7 +31,6 @@ const getActor = async (user) => {
   return { isAdmin: false, teacher };
 };
 
-// Teacher fakt potana assigned subject ma j kaam kari shake
 const assertSubjectAccess = async (actor, subjectId, year) => {
   const subject = await prisma.subject.findUnique({
     where: { id: subjectId },
@@ -56,7 +53,6 @@ const assertSubjectAccess = async (actor, subjectId, year) => {
   return subject;
 };
 
-// Future date badha mate blocked. Teacher mate junu date pan blocked.
 const getDateProblem = (actor, date) => {
   const today = todayString();
   if (date > today) {
@@ -71,7 +67,7 @@ const getDateProblem = (actor, date) => {
   return null;
 };
 
-// ---------- Subjects (dropdown mate) ----------
+// ---------- Subjects ----------
 export const getAttendanceSubjects = async (user) => {
   const year = await getCurrentYear();
   const actor = await getActor(user);
@@ -96,7 +92,7 @@ export const getAttendanceSubjects = async (user) => {
   return rows.map((r) => r.subject);
 };
 
-// ---------- Attendance sheet (enrolled students + jo pehla thi marked hoy) ----------
+// ---------- Attendance sheet ----------
 export const getSheet = async (user, { subjectId, date, lectureNo = 1 }) => {
   const year = await getCurrentYear();
   const actor = await getActor(user);
@@ -130,7 +126,7 @@ export const getSheet = async (user, { subjectId, date, lectureNo = 1 }) => {
   };
 };
 
-// ---------- Save (create ke update) ----------
+// ---------- Save ----------
 export const saveAttendance = async (user, { subjectId, date, lectureNo = 1, records }) => {
   const year = await getCurrentYear();
   const actor = await getActor(user);
@@ -144,7 +140,6 @@ export const saveAttendance = async (user, { subjectId, date, lectureNo = 1, rec
     throw new ApiError(400, 'A student is listed more than once');
   }
 
-  // Badha students aa subject ma enrolled hovа joie
   const enrolled = await prisma.studentSubject.findMany({
     where: { subjectId, academicYearId: year.id, student: { isActive: true }, studentId: { in: ids } },
     select: { studentId: true },
@@ -153,7 +148,6 @@ export const saveAttendance = async (user, { subjectId, date, lectureNo = 1, rec
     throw new ApiError(400, 'One or more students are not enrolled in this subject');
   }
 
-  // Session ma teacher kon? Teacher pote, ane admin hoy to subject no assigned teacher
   let teacherId;
   if (actor.isAdmin) {
     const assignment = await prisma.teacherSubject.findFirst({
@@ -170,7 +164,6 @@ export const saveAttendance = async (user, { subjectId, date, lectureNo = 1, rec
 
   const day = toDay(date);
 
-  // Session + badha records: ek transaction ma
   const { session, created } = await prisma.$transaction(
     async (tx) => {
       const existing = await tx.attendanceSession.findUnique({
@@ -255,7 +248,6 @@ export const getHistory = async (user, { page = 1, limit = 10, subjectId, from, 
   };
 };
 
-// ---------- Ek session no detail ----------
 export const getSessionDetail = async (user, id) => {
   const actor = await getActor(user);
 
@@ -390,7 +382,6 @@ export const buildStudentSummary = async (studentId, year, allowedSubjectIds = n
   };
 };
 
-// Admin / Teacher: kono pan student no summary (teacher ne fakt potana subjects)
 export const getStudentSummaryForStaff = async (user, studentId) => {
   const year = await getCurrentYear();
   const actor = await getActor(user);
@@ -417,7 +408,6 @@ export const getStudentSummaryForStaff = async (user, studentId) => {
   return { student, ...summary };
 };
 
-// Student: fakt potani attendance (user id token mathi aave chhe, URL ma nahi)
 export const getMyAttendance = async (user, { page = 1, limit = 10, subjectId, from, to }) => {
   const student = await prisma.student.findUnique({ where: { userId: user.id } });
   if (!student) throw new ApiError(404, 'Student profile not found');

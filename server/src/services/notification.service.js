@@ -6,7 +6,6 @@ import { pct } from '../utils/grading.js';
 const minPercent = () => Number(process.env.ATTENDANCE_MIN_PERCENT) || 75;
 const REPEAT_DAYS = 7;
 
-// ---------- User potani notifications ----------
 export const listNotifications = async (userId, { page = 1, limit = 10, unreadOnly = false }) => {
   const where = { userId, ...(unreadOnly && { isRead: false }) };
 
@@ -31,7 +30,6 @@ export const listNotifications = async (userId, { page = 1, limit = 10, unreadOn
 export const getUnreadCount = (userId) =>
   prisma.notification.count({ where: { userId, isRead: false } });
 
-// where ma userId hamesha hoy chhe, etle bija ni notification par asar na thay
 export const markRead = async (userId, id) => {
   const result = await prisma.notification.updateMany({
     where: { id, userId },
@@ -48,7 +46,6 @@ export const deleteNotification = async (userId, id) => {
   if (result.count === 0) throw new ApiError(404, 'Notification not found');
 };
 
-// ---------- Low attendance (attendance save thaya pachhi) ----------
 export const notifyLowAttendance = async ({ subjectId, studentIds }) => {
   if (!studentIds.length) return 0;
 
@@ -86,7 +83,6 @@ export const notifyLowAttendance = async ({ subjectId, studentIds }) => {
   }
   if (low.length === 0) return 0;
 
-  // Pachhla 7 divas ma te subject mate notification aapi hoy to skip
   const title = `Low attendance: ${subject.code}`;
   const since = new Date(Date.now() - REPEAT_DAYS * 24 * 60 * 60 * 1000);
   const already = await prisma.notification.findMany({
@@ -124,7 +120,6 @@ export const notifyResultPublished = async (exam) => {
 
   const title = `Result published: ${exam.name} (${exam.subject.code})`;
 
-  // Fari publish karo to duplicate na jay
   const already = await prisma.notification.findMany({
     where: { type: 'RESULT', title, userId: { in: userIds } },
     select: { userId: true },

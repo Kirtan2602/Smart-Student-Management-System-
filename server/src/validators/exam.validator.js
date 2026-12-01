@@ -2,7 +2,6 @@ import { body, query } from 'express-validator';
 
 const EXAM_TYPES = ['UNIT_TEST', 'MID_TERM', 'INTERNAL', 'PRACTICAL', 'FINAL'];
 
-// Passing marks, maximum marks thi vadhare na hoy
 const passingNotAboveMax = (value, { req }) => {
   if (req.body.maxMarks !== undefined && value > Number(req.body.maxMarks)) {
     throw new Error('Passing marks cannot exceed maximum marks');
@@ -10,7 +9,6 @@ const passingNotAboveMax = (value, { req }) => {
   return true;
 };
 
-// Marks ma maximum 2 decimal
 const twoDecimals = (value) => {
   if (Math.abs(value * 100 - Math.round(value * 100)) > 1e-6) {
     throw new Error('Marks can have at most 2 decimal places');

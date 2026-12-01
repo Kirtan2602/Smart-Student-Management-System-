@@ -11,7 +11,6 @@ const studentInclude = {
 
 const toDate = (value) => (value ? new Date(value) : null);
 
-// Student ne tena department + semester na badha active subjects ma enroll karo
 const enrollInSubjects = async (tx, student) => {
   const subjects = await tx.subject.findMany({
     where: {
@@ -98,7 +97,6 @@ export const createStudent = async (data) => {
 
   const passwordHash = await bcrypt.hash(password, 10);
 
-  // User + Student + Enrollment: badhu ek sathe, athva kai nahi
   return prisma.$transaction(async (tx) => {
     const user = await tx.user.create({
       data: { email, passwordHash, role: 'STUDENT' },
@@ -155,8 +153,6 @@ export const updateStudent = async (id, data) => {
       include: studentInclude,
     });
 
-    // Department/semester/year badlay to navi class na subjects ma enroll karo
-    // (juna enrollments history tarike rahe chhe)
     const changed =
       student.departmentId !== existing.departmentId ||
       student.semesterId !== existing.semesterId ||
@@ -175,7 +171,6 @@ export const setStudentStatus = async (id, isActive) => {
     prisma.student.update({ where: { id }, data: { isActive }, include: studentInclude }),
     prisma.user.update({ where: { id: existing.userId }, data: { isActive } }),
   ];
-  // Deactivate thay to badhi login sessions cancel
   if (!isActive) {
     operations.push(
       prisma.refreshToken.updateMany({
