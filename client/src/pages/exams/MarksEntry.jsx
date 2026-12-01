@@ -162,7 +162,7 @@ function MarksSheet({ sheet, rules, onSaved }) {
           </table>
         </div>
         <div className="card-footer bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
-          <small className="text-muted">Khali rakheli marks save nahi thay. Pass marks: {exam.passingMarks}</small>
+          <small className="text-muted">Pass marks: {exam.passingMarks}</small>
           <button className="btn btn-primary" onClick={handleSave} disabled={saving || locked}>
             {saving ? 'Saving...' : 'Save Marks'}
           </button>
